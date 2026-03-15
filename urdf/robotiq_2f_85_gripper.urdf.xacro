@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="robotiq_gripper">
+
+  <!-- Import macros -->
+  <xacro:include filename="robotiq_2f_85_macro.urdf.xacro" />
+
+  <xacro:macro name="robotiq_gripper_macro" params="parent use_fake_hardware com_port prefix name">
+    <xacro:robotiq_gripper
+      name="${name}"
+      prefix="${prefix}"
+      parent="${parent}"
+      use_fake_hardware="${use_fake_hardware}"
+      com_port="${com_port}">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </xacro:robotiq_gripper>
+  </xacro:macro>
+
+</robot>

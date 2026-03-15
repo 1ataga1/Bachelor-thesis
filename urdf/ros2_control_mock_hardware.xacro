@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:include filename="$(find tesi_fin)/urdf/inc/ur_joint_control.xacro" />
+  <xacro:include filename="$(find tesi_fin)/urdf/inc/ur_sensors.xacro" />
+
+  <xacro:macro name="ur_ros2_control" params="
+    name
+    tf_prefix
+    mock_sensor_commands:=false
+    initial_positions:=${dict(shoulder_pan_joint=0.0,shoulder_lift_joint=-1.57,elbow_joint=0.0,wrist_1_joint=-1.57,wrist_2_joint=0.0,wrist_3_joint=0.0)}
+    ">
+
+    <ros2_control name="${name}_arm" type="system"
+              command_interfaces="position"
+              state_interfaces="position velocity">
+      <hardware>
+        <plugin>fake_components/GenericSystem</plugin>
+        <param name="joints">
+            shoulder_pan_joint shoulder_lift_joint elbow_joint wrist_1_joint wrist_2_joint wrist_3_joint
+        </param>
+        <param name="fake_sensor_commands">true</param>
+        <param name="resource_claiming">true</param>
+        <param name="state_following">true</param>
+        <param name="command_interfaces">position</param>
+        <param name="state_interfaces">position velocity</param>
+      </hardware>
+
+      <joint name="shoulder_pan_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="shoulder_lift_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="elbow_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="wrist_1_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="wrist_2_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="wrist_3_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+
+    <ros2_control name="${name}_gripper" type="system"
+              command_interfaces="position"
+              state_interfaces="position velocity">
+      <hardware>
+        <plugin>fake_components/GenericSystem</plugin>
+        <param name="joints">
+            ur_gripper_robotiq_85_left_knuckle_joint ur_gripper_robotiq_85_right_knuckle_joint
+        </param>
+        <param name="fake_sensor_commands">true</param>
+        <param name="resource_claiming">true</param>
+        <param name="state_following">true</param>
+        <param name="command_interfaces">position</param>
+        <param name="state_interfaces">position velocity</param>
+      </hardware>
+      <joint name="ur_gripper_robotiq_85_left_knuckle_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="ur_gripper_robotiq_85_right_knuckle_joint">
+        <command_interface name="position"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+    </ros2_control>
+
+  </xacro:macro>
+</robot>

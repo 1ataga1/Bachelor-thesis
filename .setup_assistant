@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: tesi_fin
+    relative_path: urdf/2robot.urdf
+  srdf:
+    relative_path: config/dual_robot_system.srdf
+  package_settings:
+    author_name: Agata Mazzani
+    author_email: agata.mazzani@gmail.com
+    generated_timestamp: 1753952211
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

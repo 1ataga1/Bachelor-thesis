@@ -1,0 +1,49 @@
+# MoveIt uses this configuration for controller management
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - robot1_arm_controller
+    - robot1_gripper_controller
+    - robot2_arm_controller
+    - robot2_gripper_controller
+
+  robot1_arm_controller:
+    type: FollowJointTrajectory
+    joints:
+      - robot1_shoulder_pan_joint
+      - robot1_shoulder_lift_joint
+      - robot1_elbow_joint
+      - robot1_wrist_1_joint
+      - robot1_wrist_2_joint
+      - robot1_wrist_3_joint
+      - robot1_base_joint
+      - robot1_flange-tool0
+    action_ns: follow_joint_trajectory
+    default: true
+  robot1_gripper_controller:
+    type: GripperCommand
+    joints:
+      - robot1_gripper_robotiq_85_left_knuckle_joint
+    action_ns: gripper_cmd
+    default: true
+  robot2_arm_controller:
+    type: FollowJointTrajectory
+    joints:
+      - robot2_shoulder_pan_joint
+      - robot2_shoulder_lift_joint
+      - robot2_elbow_joint
+      - robot2_wrist_1_joint
+      - robot2_wrist_2_joint
+      - robot2_wrist_3_joint
+      - robot2_base_joint
+      - robot2_flange-tool0
+    action_ns: follow_joint_trajectory
+    default: true
+  robot2_gripper_controller:
+    type: GripperCommand
+    joints:
+      - robot2_gripper_robotiq_85_left_knuckle_joint
+    action_ns: gripper_cmd
+    default: true
