@@ -1,6 +1,6 @@
 # IMPLEMENTATION OF A DUAL-MANIPULATOR PICK-AND-PLACE APPLICATION IN ROS 2 - MOVEIT 2
 
-ROS 2 + MoveIt 2 package for planning and executing a **dual-robot pick-and-place** sequence using two UR manipulators and Robotiq grippers. This project was developed for a Bachelor's thesis in Computer Engineering at the University of Bologna. 
+ROS 2 + MoveIt 2 package for planning and executing a **dual-robot pick-and-place** sequence using two UR manipulators and Robotiq grippers. This project was developed for a Bachelor's thesis in Computer Engineering at the University of Bologna. The degree was taught in Italian, so all the comments in and the log are in Italian. 
 
 ## Repository Contents
 
