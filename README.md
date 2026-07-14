@@ -1,60 +1,60 @@
-# IMPLEMENTAZIONE DI UN‘APPLICAZIONE DI PICK AND PLACE CON DUE MANIPOLATORI ROBOTICI IN AMBIENTE ROS 2 - MOVEIT 2
+# IMPLEMENTATION OF A DUAL-MANIPULATOR PICK-AND-PLACE APPLICATION IN ROS 2 - MOVEIT 2
 
-Pacchetto ROS 2 + MoveIt 2 per la pianificazione e l'esecuzione di una sequenza **pick-and-place dual robot** con due manipolatori UR e gripper Robotiq. Il progetto è nato per la scrittura della tesi di laurea triennale in Ingegneria INformatica presso l'università di Bologna. 
+ROS 2 + MoveIt 2 package for planning and executing a **dual-robot pick-and-place** sequence using two UR manipulators and Robotiq grippers. This project was developed for a Bachelor's thesis in Computer Engineering at the University of Bologna. 
 
-## Contenuto del repository
+## Repository Contents
 
-Questo pacchetto contiene:
+This package contains:
 
-- configurazioni MoveIt (`config/`)
-- launch file (`launch/`)
-- sorgente C++ del nodo principale (`src/pick_and_place.cpp`)
-- descrizioni robot (`urdf/`)
-- mesh (`meshes/`)
+- MoveIt configurations (`config/`)
+- Launch files (`launch/`)
+- C++ source code of the main node (`src/pick_and_place.cpp`)
+- Robot descriptions (`urdf/`)
+- Meshes (`meshes/`)
 
 ---
 
-## Requisiti
+## Requirements
 
-- Linux (consigliato Ubuntu 22.04)
-- ROS 2 (consigliato Humble)
+- Linux (Ubuntu 22.04 recommended)
+- ROS 2 (Humble recommended)
 - MoveIt 2
 - `colcon`
 - `rosdep`
 
-> Nota: le dipendenze ROS/MoveIt sono esterne alla repo e devono essere installate nel sistema.
+> Note: ROS/MoveIt dependencies are external to the repository and must be installed on your system.
 
 ---
 
-## Esecuzione
+## Execution
 
-Avvio demo completa (MoveIt + RViz + nodo pick-and-place):
+Launch the complete demo (MoveIt + RViz + pick-and-place node):
 
 ```bash
 ros2 launch tesi_fin demo.launch.py
 ```
 
-Il nodo principale è registrato come componente `rclcpp_components`:
+The main node is registered as an `rclcpp_components` components:
 
 - plugin: `DualRobotPickAndPlaceNode`
-- eseguibile componente: `dual_robot_pick_and_place_node`
+component executable: `dual_robot_pick_and_place_node`
 
 ---
 
-## Sequenza implementata
+## Implemented Sequence
 
-La logica principale esegue una sequenza **sequential dual-robot**:
+The main logic executes as a **sequential dual-robot**:
 
-1. inizializzazione scena e MoveGroup
-2. entrambi i robot in home + apertura gripper
-3. Robot 1: pick -> trasporto -> place
-4. Robot 2: pick dall'area intermedia -> place finale
-5. ritorno in pose di sicurezza/home
-
-Sono usate pose nominate definite in SRDF/MoveIt config.
+1. Scene and MoveGroup initialization
+2. Both robots move to home position + grippers open
+3. Robot 1: pick -> transport -> place
+4. Robot 2: pick from the intermediate area -> final place
+5. Return to safe/home poses
+   
+The sequence utilizes named poses defined in the SRDF/MoveIt config.
 
 ---
 
-## Autore
+## Author
 
 Agata Mazzani
